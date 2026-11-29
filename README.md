@@ -43,5 +43,3 @@ npm run build
 ## Licence
 
 MIT. See `LICENSE`.
-
-
