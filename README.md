@@ -1,38 +1,47 @@
-# EPW 2026 session cards
+<p align="center">
+  <img src="assets/logo.png" alt="" width="72" height="72">
+</p>
 
-A card builder for Energy Planning Week 2026. Pick the session you are attending, pick one of the four backgrounds, download the PNG.
+<h1 align="center">EPW 2026 session card</h1>
 
-Live: https://electrifysimon.github.io/epw-social-card/ with the passcode `epw`.
+<p align="center">Pick your session, pick a background, download the card.</p>
+
+<p align="center">
+  <a href="https://electrifysimon.github.io/epw-social-card/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
+  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="stack" src="https://img.shields.io/badge/React%20%2B%20Vite-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/epw-social-card?style=flat-square&color=9AA3AD&labelColor=0E1116">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot.png" alt="Screenshot of EPW 2026 session card" width="900">
+</p>
+
+Built for Energy Planning Week 2026 in Bonn (1 to 4 December).
 
 ## What it does
 
-- 21 sessions pulled from https://energyplanningweek.info/, grouped by day, searchable by title, speaker or day.
-- Four backgrounds, named Background 1 to 4, each with the partner lockup already in the artwork.
-- A QR to the participant portal on every card, in the artwork's own navy so it scans without a white patch.
-- Optional name line, so the card reads as yours without a photo.
-- PNG at 1080 by 1080, about 1 MB.
+- 21 sessions from [energyplanningweek.info](https://energyplanningweek.info/), grouped by day and searchable by title, speaker or day.
+- Four backgrounds, each carrying the partner lockup in the artwork.
+- A QR code to the participant portal, drawn in the artwork's own navy so it scans without a white patch.
+- An optional name line, so the card reads as yours without a photo.
+- PNG at 1080 by 1080.
 
-## Run
+## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/epw-social-card/
+npm run dev
 npm run build
 ```
 
-## Refresh the programme
+## Limits
 
-```bash
-python3 scripts/scrape_programme.py          # rewrite src/data/programme.json
-python3 scripts/scrape_programme.py --check  # exit 1 when the live programme changed
-```
+- Sessions are a fixed list from the published programme.
+- The published site is passphrase gated.
 
-The scraper reads the four day tables on the portal. Each row is a time, a bold title, an optional co-host line and a speaker list, so nothing is guessed. A fingerprint of the programme is stored beside the JSON: when a title, time or speaker moves, the next build shows a different hash.
+## Licence
 
-## Passcode
+MIT. See `LICENSE`.
 
-The gate is client side and stores `epw` in session storage. It keeps the builder out of casual reach, it is not access control: the static files are public and the code is in the bundle. Move to a server check if the cards must be closed to the public.
 
-## Credits
-
-Backgrounds, event title and partner marks are the organisers' artwork, used unchanged. Built from the social-cards tool: React 19, Vite, SnapDOM, gifenc, self hosted fonts.
