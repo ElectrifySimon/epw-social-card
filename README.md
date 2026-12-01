@@ -22,7 +22,7 @@ Built for Energy Planning Week 2026 in Bonn (1 to 4 December).
 ## What it does
 
 - 21 sessions from [energyplanningweek.info](https://energyplanningweek.info/), grouped by day and searchable by title, speaker or day.
-- Four backgrounds, each carrying the partner lockup in the artwork.
+- Three backgrounds from the official EPW 2026 set: one with the full partner band, two on plain ground.
 - A QR code to the participant portal, drawn in the artwork's own navy so it scans without a white patch.
 - An optional name line, so the card reads as yours without a photo.
 - PNG at 1080 by 1080.

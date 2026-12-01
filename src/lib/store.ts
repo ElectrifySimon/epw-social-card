@@ -1,4 +1,4 @@
-import { Content, DEFAULT_LABEL } from './types'
+import { Content, DEFAULT_LABEL, BGS } from './types'
 import { sessions } from './programme'
 
 const KEY = 'epw-card:v1'
@@ -16,7 +16,11 @@ export function loadContent(): Content {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return starterContent()
-    return { ...starterContent(), ...(JSON.parse(raw) as Partial<Content>) }
+    const saved = JSON.parse(raw) as Partial<Content>
+    // a returning browser keeps its old payload; artwork 4 no longer exists, so
+    // an id with no swatch falls back instead of painting "url(undefined)"
+    if (!BGS.some((b) => b.id === saved.bg)) saved.bg = 1
+    return { ...starterContent(), ...saved }
   } catch {
     return starterContent()
   }

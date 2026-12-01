@@ -1,6 +1,6 @@
 # EPW session cards, guide
 
-A one page tool for Energy Planning Week 2026. Pick the session you are attending, pick one of the four backgrounds, download the card.
+A one page tool for Energy Planning Week 2026. Pick the session you are attending, pick one of the three backgrounds, download the card.
 
 Live: https://electrifysimon.github.io/epw-social-card/ with the passcode `epw`.
 
@@ -16,16 +16,15 @@ The card shows the session number, the day and date, the day theme, the title, t
 
 ## 🖼️ Backgrounds
 
-Four artworks, named 1 to 4, exactly as supplied:
+Three artworks, named 1 to 3, the EPW 2026 background set as supplied (SVG source, rasterised at 1762 square):
 
 | Background | What it carries |
 |---|---|
-| 1 | Event title top left, white partner banner in the lower third |
-| 2 | Event title top left, open ground below |
-| 3 | Event title top left, partner banner on the bottom edge |
-| 4 | Line artwork only |
+| 1 | Event lockup top left, white partner band in the lower third, initiatives strip below it |
+| 2 | Event lockup top left, line-art corner at top right, contours across the lower half |
+| 3 | Event lockup top left, open ground below |
 
-The session text sits in the clear band the organisers left between the title block and the partner banner. That band is 348 pixels tall on a 1080 card, which is why the title steps down from 48 to 34 pixels as it gets longer. A 121 character session title still fits three lines.
+The session text sits in the clear band the organisers left under the event lockup. That band is 305 pixels tall on background 1, 410 on background 2 and 380 on background 3, which is why the title starts between 54 and 78 pixels and steps down one pixel at a time until the block fits. A 121 character session title still fits five lines.
 
 Artwork stays still: no drift, no animation.
 
