@@ -6,7 +6,7 @@ export const EVENT = {
   qrLabel: 'energyplanningweek.info',
 } as const
 
-export type BgId = 1 | 2 | 3 | 4
+export type BgId = 1 | 2 | 3
 
 export type Content = {
   sessionId: string
@@ -17,10 +17,9 @@ export type Content = {
 }
 
 export const BGS: { id: BgId; label: string; note: string }[] = [
-  { id: 1, label: 'Background 1', note: 'Title top left, partner banner in the lower third' },
-  { id: 2, label: 'Background 2', note: 'Title only, open ground below' },
-  { id: 3, label: 'Background 3', note: 'Title top left, partner banner on the bottom edge' },
-  { id: 4, label: 'Background 4', note: 'Line artwork only, no type' },
+  { id: 1, label: 'Background 1', note: 'Title top left, full partner band in the lower third' },
+  { id: 2, label: 'Background 2', note: 'Title top left, line artwork through the lower half' },
+  { id: 3, label: 'Background 3', note: 'Title top left, open ground below' },
 ]
 
 export const DEFAULT_LABEL = "I'm attending"

@@ -44,7 +44,7 @@ src/
   lib/store.ts             localStorage persistence
   lib/export.ts            snapdom call, download helper
   data/programme.json      37 rows, 21 sessions, 4 days, fingerprint
-  assets/bg/bg-1..4.jpg    artwork with logos baked in
+  assets/bg/bg-1..3.jpg    artwork with logos baked in
   assets/qr-epw.png        QR, white on transparent, 462 square
   styles.css               card grid, per-background variables, rail, gate
 scripts/scrape_programme.py  refresh the programme, with a drift check
@@ -96,7 +96,7 @@ If the name is left empty the card still works: it reads as a general attendee s
 
 ### Backgrounds
 
-Four official artworks live in `src/assets/bg/`. Each one keeps a different amount of clear space, which drives the layout variables in section 7. If new artwork arrives, re-export it at 1080 square, drop it in as `bg-5.jpg`, add it to `BG` and `SCALE` in `SessionCard.tsx`, add a `BGS` row in `types.ts`, and add a `.card[data-bg='5']` block in `styles.css`.
+Three official artworks live in `src/assets/bg/`, the EPW 2026 set. Each one keeps a different amount of clear space, which drives the layout variables in section 7. If new artwork arrives, keep the SVG beside the raster, render it at 1762 square (`rsvg-convert -w 1762 -h 1762 bg-n.svg -o /tmp/bg-n.png`, then save as JPEG at quality 92), drop it in as `bg-4.jpg`, add it to `BG` and `SCALE` in `SessionCard.tsx`, add a `BGS` row in `types.ts`, and add a `.card[data-bg='4']` block in `styles.css`. The supplied JPGs and the SVG renders agree to 0.99 correlation, but the SVG carries no export hairline, so render from the SVG.
 
 ### QR
 
@@ -127,19 +127,20 @@ The card is 1080 square. Text is positioned by variables set per background, bec
 
 | Background | `--t` top | `--w` width | `--bmax` bottom limit | `--boxb` badge bottom | `--rhythm` |
 |---|---|---|---|---|---|
-| 1 | 450 | 566 | 750 | 742 | 14 |
-| 2 | 468 | 762 | 820 | 1004 | 20 |
-| 3 | 450 | 566 | 898 | 910 | 16 |
-| 4 | 296 | 842 | 828 | 980 | 24 |
+| 1 | 440 | 566 | 745 | 735 | 14 |
+| 2 | 440 | 800 | 850 | 1004 | 20 |
+| 3 | 440 | 820 | 820 | 940 | 22 |
 
-Left edge is 63 px on backgrounds 1, 3 and 4, and 49 px on background 2. That lines the block up with the "GIZ Campus" line printed on the artwork.
+Left edge is 42 px on all three. That lines the block up with the "ENERGY" wordmark printed on the artwork, whose left stem lands at 42 px once the square is scaled to the card. The top of the copy block is 440 px on all three, so swapping background never moves the kicker.
+
+`--rhythm` is declared but nothing reads it: spacing comes from the kicker, title and host margins. Leave it in place or delete it, it changes no pixel.
 
 The top line carries the session number, the day and date, and the session time, in that order, on one line. It is deliberately wider than the title column so the time never wraps away from the date. The day theme tagline and the separate time line were removed on 27 November 2026.
 
 Fixed elements:
 
 - QR: top 36, right 51, width 180, so its box is 838 to 1018 by 36 to 216.
-- Badge: right 62, width 340, 2 px border, 16 px radius. Its right edge sits 2 px inside the QR edge, which reads as aligned.
+- Badge: right 62, width 340, 2 px border, 16 px radius. Its right edge sits 2 px inside the QR edge, which reads as aligned. Fill is navy at 62 per cent alpha, at 84 per cent on background 3, where the contour lines crowd the lower right corner.
 - Body block: `max-height` is `--bmax` minus `--t`. The title has to fit inside that.
 - Wash: `inset: -56px -84px -34px -72px`, radial gradient, fading to nothing at the edge.
 
@@ -194,7 +195,7 @@ Run this after any layout or export change. Every item below was checked this wa
 
 1. Gate blocks a fresh session, `epw` opens the builder, a wrong code shows the error line.
 2. The picker lists 21 sessions across 4 days.
-3. Pick the longest real title, "Regional energy planning, aligning national priorities and regional interconnection", on all four backgrounds.
+3. Pick the longest real title, "Regional energy planning, aligning national priorities and regional interconnection", on the "Lunch break and working lunch session: Planning for universal access" entry, on all three backgrounds.
 4. Measure the title, time and co-host boxes against `--bmax`. Nothing may cross it.
 5. Hit test the body boxes against the badge box. No overlap is allowed.
 6. Export the PNG. Confirm 1080 by 1080 in a real image library, not by eye.

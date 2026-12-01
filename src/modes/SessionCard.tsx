@@ -4,10 +4,9 @@ import { byId, cohostLine, dayLabel, isWeek, programme } from '../lib/programme'
 import bg1 from '../assets/bg/bg-1.jpg'
 import bg2 from '../assets/bg/bg-2.jpg'
 import bg3 from '../assets/bg/bg-3.jpg'
-import bg4 from '../assets/bg/bg-4.jpg'
 import qrSrc from '../assets/qr-epw.png'
 
-const BG: Record<number, string> = { 1: bg1, 2: bg2, 3: bg3, 4: bg4 }
+const BG: Record<number, string> = { 1: bg1, 2: bg2, 3: bg3 }
 
 /**
  * Each artwork leaves a different amount of room, so the title scale is set per
@@ -16,8 +15,7 @@ const BG: Record<number, string> = { 1: bg1, 2: bg2, 3: bg3, 4: bg4 }
 const SCALE: Record<number, [number, number, number, number]> = {
   1: [54, 46, 40, 33],
   2: [74, 64, 55, 45],
-  3: [64, 54, 46, 36],
-  4: [88, 74, 62, 49],
+  3: [78, 68, 58, 46],
 }
 
 function titleSize(bg: number, title: string): number {

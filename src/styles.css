@@ -185,7 +185,7 @@ button:focus-visible {
 
 .swatches {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
@@ -226,9 +226,6 @@ button:focus-visible {
 }
 .thumb-3 {
   background-image: url('./assets/bg/bg-3.jpg');
-}
-.thumb-4 {
-  background-image: url('./assets/bg/bg-4.jpg');
 }
 
 .check {
@@ -327,39 +324,30 @@ button:focus-visible {
   color: var(--ink);
   font-family: 'Inter', sans-serif;
   isolation: isolate;
-  --l: 63px;
-  --t: 450px;
+  --l: 42px;
+  --t: 440px;
   --w: 566px;
-  --bmax: 750px;
-  --boxb: 742px;
+  --bmax: 745px;
+  --boxb: 735px;
   --rhythm: 14px;
 }
 
 .card[data-bg='2'] {
-  --l: 49px;
-  --t: 468px;
-  --w: 762px;
-  --bmax: 820px;
+  --l: 42px;
+  --t: 440px;
+  --w: 800px;
+  --bmax: 850px;
   --boxb: 1004px;
   --rhythm: 20px;
 }
 
 .card[data-bg='3'] {
-  --l: 63px;
-  --t: 450px;
-  --w: 566px;
-  --bmax: 898px;
-  --boxb: 910px;
-  --rhythm: 16px;
-}
-
-.card[data-bg='4'] {
-  --l: 63px;
-  --t: 296px;
-  --w: 842px;
-  --bmax: 828px;
-  --boxb: 980px;
-  --rhythm: 24px;
+  --l: 42px;
+  --t: 440px;
+  --w: 820px;
+  --bmax: 820px;
+  --boxb: 940px;
+  --rhythm: 22px;
 }
 
 .card .bg {
@@ -478,11 +466,6 @@ button:focus-visible {
   text-shadow: 0 0 20px rgba(0, 20, 34, 0.75), 0 2px 6px rgba(0, 16, 28, 0.6);
 }
 
-.card[data-bg='2'] .time,
-.card[data-bg='4'] .time {
-  font-size: 32px;
-}
-
 .card .host {
   margin: 6px 0 0;
   font-size: 18px;
@@ -493,6 +476,10 @@ button:focus-visible {
 }
 
 /* ---------------- the name box ---------------- */
+
+.card[data-bg='3'] .attend {
+  background: rgba(0, 26, 40, 0.84);
+}
 
 .card .attend {
   position: absolute;
