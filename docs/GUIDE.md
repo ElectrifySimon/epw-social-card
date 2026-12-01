@@ -12,7 +12,7 @@ The gate is client side: `epw` is checked in the browser and remembered for the 
 
 The list holds 21 sessions across the four days, pulled from the participant portal. Search by title, speaker, co-host or day. Breaks and logistics are filtered out, so every entry is something worth announcing.
 
-The card shows the session number, the day and date, the day theme, the title, the time, the co-hosting partner and up to three speakers with a count for the rest.
+The card shows the session number, the day and date, the title and the co-hosting partner. The clock time is left off: a card that says 13:00 to 14:30 dates the moment it was made.
 
 ## 🖼️ Backgrounds
 
