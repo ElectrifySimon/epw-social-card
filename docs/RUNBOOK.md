@@ -135,7 +135,7 @@ Left edge is 42 px on all three. That lines the block up with the "ENERGY" wordm
 
 `--rhythm` is declared but nothing reads it: spacing comes from the kicker, title and host margins. Leave it in place or delete it, it changes no pixel.
 
-The top line carries the session number, the day and date, and the session time, in that order, on one line. It is deliberately wider than the title column so the time never wraps away from the date. The day theme tagline and the separate time line were removed on 27 November 2026.
+The top line carries the session number and the day and date, on one line. The session time was removed on 1 December 2026, as was the day theme tagline and the separate time line before it, so the card now says when in the week the session falls and nothing about the clock.
 
 Fixed elements:
 

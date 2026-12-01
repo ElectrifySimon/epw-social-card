@@ -44,7 +44,7 @@ export function SessionCard({ c }: { c: Content }) {
   // something the poster cannot: how much programme there is
   const when = week
     ? `${programme.days.length} days · ${programme.counts?.sessions ?? 0} sessions`
-    : `${dayLabel(s)} · ${s.time}`
+    : dayLabel(s)
   const host = week ? '' : cohostLine(s)
   const bodyRef = useRef<HTMLDivElement>(null)
 
